@@ -170,7 +170,9 @@ To build *dtcyber* on Windows:
 
 4. Launch *Visual Studio* and use its *git* menu to clone a DtCyber repo (e.g., https://github.com/kej715/DtCyber)
 
-5. Open the solution file (*DtCyber.sln*) in Visual Studio and build the project defined by it.
+5. Open the solution file (*DtCyber.sln*) in Visual Studio, select an x64 configuration, and build the project.
+   The project uses the C11 language standard in all configurations; its MSVC toolset must support C11 and `<threads.h>`.
+   The Win32 project configurations currently fail to link because the CYBER 180 floating-point code uses x64-only intrinsics.
 
 6. Use Node.js to install the automation tools and helper applications that support running
 and maintaining DtCyber. Do this by executing the following sequence of commands from the NOS2.8.7 subdirectory of the DtCyber repo cloned in step 4.
